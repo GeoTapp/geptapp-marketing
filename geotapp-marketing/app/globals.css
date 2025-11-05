@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors - Enhanced for better contrast and vibrancy */
+  --color-geotapp-dark-blue: #1976D2; /* MUI primary blue */
+  --color-geotapp-vibrant-green: #4CAF50; /* MUI green */
+  --color-geotapp-light-gray: #F5F5F5; /* MUI gray 100 */
+  --color-geotapp-medium-gray: #757575; /* MUI gray 600 */
+  --color-geotapp-dark-gray: #212121; /* MUI gray 900 */
+  
+  /* Secondary Colors */
+  --color-geotapp-blue-light: #42A5F5; /* MUI blue 400 */
+  --color-geotapp-blue-dark: #0D47A1; /* MUI blue 900 */
+  --color-geotapp-green-light: #81C784; /* MUI green 300 */
+  --color-geotapp-green-dark: #2E7D32; /* MUI green 800 */
+  
+  /* Accent Colors */
+  --color-geotapp-red: #F44336; /* MUI red */
+  --color-geotapp-yellow: #FFC107; /* MUI amber */
+  --color-geotapp-purple: #673AB7; /* MUI deep purple */
+  --color-geotapp-teal: #009688; /* MUI teal */
+  
+  /* MUI-inspired Elevation Shadows */
+  --shadow-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  --shadow-2: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+  --shadow-3: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+  --shadow-4: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+  --shadow-5: 0 19px 38px rgba(0,0,0,0.30), 0 15px 12px rgba(0,0,0,0.22);
+  
+  /* Theme Variables */
+  --background: var(--color-geotapp-light-gray);
+  --foreground: var(--color-geotapp-dark-gray);
+  
+  /* Typography */
+  --font-primary: 'Roboto', sans-serif;
+  --font-secondary: 'Poppins', sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-primary);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121212; /* MUI dark mode background */
+    --foreground: #FFFFFF;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-secondary);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+/* MUI-inspired Components */
+
+/* Gradient Backgrounds */
+.geotapp-gradient-bg {
+  background: linear-gradient(135deg, var(--color-geotapp-dark-blue) 0%, var(--color-geotapp-blue-light) 100%);
+}
+
+.geotapp-gradient-green {
+  background: linear-gradient(135deg, var(--color-geotapp-vibrant-green) 0%, var(--color-geotapp-green-light) 100%);
+}
+
+/* Card Styles */
+.mui-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: var(--shadow-1);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+}
+
+.mui-card:hover {
+  box-shadow: var(--shadow-3);
+}
+
+.geotapp-card-hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.geotapp-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-3);
+}
+
+/* Text Effects */
+.geotapp-text-gradient {
+  background: linear-gradient(135deg, var(--color-geotapp-dark-blue) 0%, var(--color-geotapp-vibrant-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button Styles */
+.geotapp-button-primary {
+  background: var(--color-geotapp-vibrant-green);
+  color: white;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: var(--shadow-1);
+}
+
+.geotapp-button-primary:hover {
+  background: var(--color-geotapp-green-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.geotapp-button-secondary {
+  background: var(--color-geotapp-dark-blue);
+  color: white;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: var(--shadow-1);
+}
+
+.geotapp-button-secondary:hover {
+  background: var(--color-geotapp-blue-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+/* Container Styles */
+.mui-container {
+  width: 100%;
+  padding-right: 24px;
+  padding-left: 24px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Section Styles */
+.mui-section {
+  padding: 64px 0;
+}
+
+/* Divider */
+.mui-divider {
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.12);
+  margin: 24px 0;
+}
+
+/* Paper Effect */
+.mui-paper {
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: var(--shadow-1);
+  padding: 24px;
+}
+
+/* Animation Utilities */
+.mui-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mui-slide-up {
+  animation: slideUp 0.5s ease-in-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
